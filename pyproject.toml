@@ -1,0 +1,40 @@
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "security-headers-analyzer"
+version = "1.0.0"
+description = "A Python tool for analyzing HTTP security headers."
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.32,<3"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "bandit"
+]
+
+[project.scripts]
+security-headers = "security_headers.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["security_headers"]
+branch = true
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
